@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şerif Olğun | IBAN</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#071a35,#123e65,#087e91);
+ color:white;
+}
+.card{
+ width:100%;
+ max-width:390px;
+ padding:32px 24px;
+ border-radius:25px;
+ background:rgba(255,255,255,.12);
+ border:1px solid rgba(255,255,255,.25);
+ box-shadow:0 20px 60px #0005;
+ text-align:center;
+}
+.logo{font-size:48px;margin-bottom:12px}
+h1{font-size:27px;margin:8px 0}
+.subtitle{color:#d4e8f5;font-size:14px}
+.label{margin-top:30px;color:#b8d9e9;font-size:13px}
+.iban{
+ margin:12px 0 22px;
+ padding:17px 10px;
+ background:#ffffff18;
+ border-radius:13px;
+ font-size:17px;
+ font-weight:bold;
+ letter-spacing:1px;
+ overflow-wrap:anywhere;
+}
+button{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:13px;
+ background:#18d5b0;
+ color:#062d36;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:active{transform:scale(.97)}
+#message{margin-top:15px;font-size:13px}
+.footer{margin-top:30px;color:#b8d9e9;font-size:12px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="logo">🏦</div>
+ <h1>Şerif Olğun</h1>
+ <p class="subtitle">Güvenli IBAN Bilgileri</p>
+
+ <div class="label">TÜRKİYE IBAN NUMARASI</div>
+ <div class="iban" id="iban">TR96 0006 2000 4510 0006 2814 65</div>
+
+ <button onclick="copyIBAN()">IBAN'I KOPYALA</button>
+ <div id="message"></div>
+
+ <div class="footer">IBAN bilgilerini kolayca kopyalayabilirsiniz.</div>
+</div>
+
+<script>
+function copyIBAN(){
+ const iban="TR960006200045100006281465";
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(iban).then(()=>{
+   document.getElementById("message").innerText="✓ IBAN kopyalandı!";
+  }).catch(()=>fallback());
+ }else{fallback()}
+}
+function fallback(){
+ const input=document.createElement("textarea");
+ input.value="TR960006200045100006281465";
+ document.body.appendChild(input);
+ input.select();
+ document.execCommand("copy");
+ input.remove();
+ document.getElementById("message").innerText="✓ IBAN kopyalandı!";
+}
+</script>
+</body>
+</html>
